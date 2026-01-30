@@ -9,78 +9,76 @@ const Home: React.FC = () => {
       <Carousel />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <header className="mb-12 text-center">
-          <h1 className="text-4xl md:text-5xl font-extrabold text-slate-900 mb-4">
+        <header className="mb-16 text-center">
+          <h1 className="text-4xl md:text-6xl font-extrabold text-slate-900 mb-6 tracking-tight">
             Tecnología Accesible para la Autonomía
           </h1>
-          <p className="text-xl text-slate-600 max-w-3xl mx-auto">
-            Bienvenido a Formación en accesibilidad: el punto de encuentro definitivo para usuarios de tecnología inclusiva, desarrolladores y especialistas.
+          <p className="text-xl md:text-2xl text-slate-700 max-w-3xl mx-auto leading-relaxed">
+            Punto de encuentro especializado en tecnología inclusiva y formación técnica bajo estándares de accesibilidad universal.
           </p>
         </header>
 
-        <section className="grid md:grid-cols-2 gap-12 items-center mb-20" aria-labelledby="intro-heading">
-          <div>
-            <h2 id="intro-heading" className="text-3xl font-bold text-slate-900 mb-6">¿Qué es la Tiflotecnología?</h2>
-            <div className="space-y-4 text-slate-700 leading-relaxed">
+        <section className="bg-slate-50 border-y border-slate-200 py-16 mb-20 -mx-4 px-4 sm:mx-0 sm:rounded-3xl sm:border-x" aria-labelledby="intro-heading">
+          <div className="max-w-4xl mx-auto">
+            <h2 id="intro-heading" className="text-3xl font-bold text-slate-900 mb-6 flex items-center gap-3">
+              <svg className="w-8 h-8 text-blue-700" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+              ¿Qué es la Tiflotecnología?
+            </h2>
+            <div className="space-y-6 text-lg text-slate-700 leading-relaxed">
               <p>
-                La tiflotecnología es el conjunto de teorías, conocimientos y técnicas que permiten el aprovechamiento práctico de los conocimientos tecnológicos aplicados a las personas ciegas o con deficiencia visual.
+                La <strong className="text-slate-900">tiflotecnología</strong> es el conjunto de técnicas, conocimientos y recursos encaminados a procurar a las personas con discapacidad visual los medios oportunos para la utilización de la tecnología.
               </p>
               <p>
-                Nos esforzamos por ofrecer las últimas novedades en lectores de pantalla, terminales braille y dispositivos de reconocimiento de objetos, asegurando que la era digital sea inclusiva para todos.
+                Desde lectores de pantalla avanzados hasta líneas braille de última generación, nuestro objetivo es eliminar las barreras digitales y promover una inclusión real en el ámbito educativo, laboral y personal.
               </p>
               <div className="pt-4">
                 <a 
                   href="#/pagina/que-es-tiflotecnologia" 
-                  className="inline-flex items-center font-bold text-blue-700 hover:text-blue-900 transition-colors group"
+                  className="inline-flex items-center font-bold text-blue-700 hover:text-blue-900 transition-colors group underline underline-offset-8 decoration-2"
                 >
-                  Saber más sobre nuestra misión
-                  <svg className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                  Explorar nuestra misión completa
+                  <svg className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
                 </a>
               </div>
             </div>
           </div>
-          <div className="relative">
-            <img 
-              src="https://picsum.photos/id/119/600/400" 
-              alt="Persona con discapacidad visual utilizando un teclado braille conectado a un ordenador portátil." 
-              className="rounded-2xl shadow-2xl border-4 border-white"
-            />
-          </div>
         </section>
 
         <section className="mb-20" aria-labelledby="products-heading">
-          <h2 id="products-heading" className="text-3xl font-bold text-slate-900 mb-8">Tecnologías Destacadas</h2>
-          <p className="text-slate-600 mb-6">
-            A continuación se muestra una comparativa de las soluciones tecnológicas más solicitadas en accesibilidad.
-          </p>
+          <div className="mb-8">
+            <h2 id="products-heading" className="text-3xl font-bold text-slate-900 mb-4">Herramientas Recomendadas</h2>
+            <p className="text-lg text-slate-600">
+              Comparativa técnica de soluciones de apoyo para el acceso a la información.
+            </p>
+          </div>
           <AccessibleTable />
         </section>
 
-        <section className="grid md:grid-cols-3 gap-8 mb-20" aria-labelledby="benefits-heading">
-          <h2 id="benefits-heading" className="sr-only">Beneficios de nuestro servicio</h2>
+        <section className="grid md:grid-cols-3 gap-8 mb-10" aria-labelledby="benefits-heading">
+          <h2 id="benefits-heading" className="sr-only">Servicios de valor añadido</h2>
           
-          <div className="bg-slate-50 p-8 rounded-xl border border-slate-100 hover:border-blue-300 transition-colors">
-            <div className="w-12 h-12 bg-blue-100 text-blue-700 rounded-lg flex items-center justify-center mb-4" aria-hidden="true">
-              <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04l.054-.09A10.003 10.003 0 0012 3m0 18a10.003 10.003 0 01-8.212-4.3l.054-.09m16.318-2.04L20 19m-3.44-2.04A10.003 10.003 0 0020 12h-2"/></svg>
+          <div className="bg-white p-8 rounded-2xl border-2 border-slate-100 shadow-sm hover:shadow-md transition-shadow">
+            <div className="w-14 h-14 bg-blue-100 text-blue-700 rounded-xl flex items-center justify-center mb-6" aria-hidden="true">
+              <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
             </div>
-            <h3 className="text-xl font-bold text-slate-900 mb-2">Asesoría Gratuita</h3>
-            <p className="text-slate-600">Nuestros técnicos te ayudan a elegir la solución que mejor se adapte a tus necesidades diarias.</p>
+            <h3 className="text-xl font-bold text-slate-900 mb-3">Consultoría Técnica</h3>
+            <p className="text-slate-600 leading-relaxed font-medium">Análisis personalizado de necesidades para la elección del software y hardware más adecuado.</p>
           </div>
 
-          <div className="bg-slate-50 p-8 rounded-xl border border-slate-100 hover:border-blue-300 transition-colors">
-            <div className="w-12 h-12 bg-blue-100 text-blue-700 rounded-lg flex items-center justify-center mb-4" aria-hidden="true">
-              <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+          <div className="bg-white p-8 rounded-2xl border-2 border-slate-100 shadow-sm hover:shadow-md transition-shadow">
+            <div className="w-14 h-14 bg-blue-100 text-blue-700 rounded-xl flex items-center justify-center mb-6" aria-hidden="true">
+              <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
             </div>
-            <h3 className="text-xl font-bold text-slate-900 mb-2">Soporte Continuo</h3>
-            <p className="text-slate-600">Ofrecemos soporte técnico especializado mediante conexión remota segura a tu equipo.</p>
+            <h3 className="text-xl font-bold text-slate-900 mb-3">Formación a Medida</h3>
+            <p className="text-slate-600 leading-relaxed font-medium">Cursos prácticos sobre lectores de pantalla, aplicaciones accesibles y configuración de sistemas.</p>
           </div>
 
-          <div className="bg-slate-50 p-8 rounded-xl border border-slate-100 hover:border-blue-300 transition-colors">
-            <div className="w-12 h-12 bg-blue-100 text-blue-700 rounded-lg flex items-center justify-center mb-4" aria-hidden="true">
-              <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <div className="bg-white p-8 rounded-2xl border-2 border-slate-100 shadow-sm hover:shadow-md transition-shadow">
+            <div className="w-14 h-14 bg-blue-100 text-blue-700 rounded-xl flex items-center justify-center mb-6" aria-hidden="true">
+              <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
             </div>
-            <h3 className="text-xl font-bold text-slate-900 mb-2">Mantenimiento</h3>
-            <p className="text-slate-600">Actualizamos tu software y revisamos tus periféricos para asegurar tu plena autonomía.</p>
+            <h3 className="text-xl font-bold text-slate-900 mb-3">Auditoría WCAG</h3>
+            <p className="text-slate-600 leading-relaxed font-medium">Evaluación técnica de sitios web para asegurar el cumplimiento de los estándares internacionales.</p>
           </div>
         </section>
       </div>

@@ -6,7 +6,6 @@ const PRODUCTS: TechnologyProduct[] = [
   { id: '1', name: 'JAWS for Windows', category: 'Software', price: 'Licencia variable', accessibilityFeature: 'Lectura de pantalla completa' },
   { id: '2', name: 'NVDA', category: 'Software', price: 'Donación / Gratuito', accessibilityFeature: 'Código abierto, ligero' },
   { id: '3', name: 'Focus 40 Blue', category: 'Hardware', price: '1.200€', accessibilityFeature: 'Braille de 40 celdas' },
-  { id: '4', name: 'OrCam MyEye', category: 'Hardware', price: '3.500€', accessibilityFeature: 'Reconocimiento facial e IA' },
   { id: '5', name: 'ZoomText', category: 'Software', price: 'Licencia variable', accessibilityFeature: 'Ampliación y contraste' },
 ];
 

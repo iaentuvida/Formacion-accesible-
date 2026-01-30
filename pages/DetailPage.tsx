@@ -15,6 +15,12 @@ const DetailPage: React.FC = () => {
     if (s === 'auditoria') return "Servicio de Auditoría";
     if (s === 'formacion') return "Servicio de Formación";
     if (s === 'adaptacion') return "Servicio de Adaptación";
+    if (s === 'sobre-nosotros') return "Sobre Nosotros";
+    if (s === 'actualidad') return "Actualidad y Noticias";
+    if (s === 'guia-accesibilidad') return "Guías de Accesibilidad";
+    if (s === 'aviso-legal') return "Aviso Legal";
+    if (s === 'privacidad') return "Política de Privacidad";
+    if (s === 'declaracion-accesibilidad') return "Declaración de Accesibilidad";
     return s.split('-').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
   };
 
@@ -24,56 +30,24 @@ const DetailPage: React.FC = () => {
 
   const isContact = slug === 'contacto';
 
-  // Lógica para determinar qué imagen mostrar según el slug
-  const renderImage = () => {
-    // Lista de slugs que no deben mostrar imagen
-    const noImageSlugs = ['lectores-pantalla', 'magnificador-pantalla', 'formacion', 'adaptacion'];
-    
-    if (slug && noImageSlugs.includes(slug)) {
-      return null;
-    }
-    
-    if (slug === 'lineas-braille') {
-      return (
-        <figure className="my-8">
-          <img 
-            src="https://voshub.com/wp-content/uploads/2021/03/Focus-40-Blue-5th-Gen.jpg" 
-            alt="Línea braille Focus 40 Blue de 5ª generación, dispositivo compacto con 40 celdas braille y teclado tipo Perkins." 
-            className="w-full rounded-xl shadow-lg border border-slate-200" 
-          />
-          <figcaption className="text-sm text-slate-500 mt-2 text-center">Focus 40 Blue de 5ª generación: Estándar en conectividad braille.</figcaption>
-        </figure>
-      );
-    }
-
-    // Imagen por defecto para otras páginas
-    return (
-      <img 
-        src={`https://picsum.photos/seed/${slug}/800/400`} 
-        alt={`Imagen ilustrativa relacionada con ${getTitle(slug)}`} 
-        className="w-full rounded-xl shadow-lg my-8" 
-      />
-    );
-  };
-
   return (
     <article className="max-w-4xl mx-auto px-4 py-16">
-      <nav aria-label="Migas de pan" className="mb-8">
-        <ol className="flex text-sm text-slate-500">
-          <li><Link to="/" className="hover:text-blue-700 underline">Inicio</Link></li>
-          <li className="mx-2" aria-hidden="true">/</li>
-          <li className="font-bold text-slate-900" aria-current="page">{getTitle(slug)}</li>
+      <nav aria-label="Migas de pan" className="mb-12">
+        <ol className="flex text-sm font-medium text-slate-500">
+          <li><Link to="/" className="text-blue-700 hover:text-blue-900 underline decoration-2 underline-offset-4">Inicio</Link></li>
+          <li className="mx-3" aria-hidden="true">/</li>
+          <li className="text-slate-900" aria-current="page">{getTitle(slug)}</li>
         </ol>
       </nav>
 
-      <header className={`mb-12 ${!isContact ? 'border-b-2 border-slate-100 pb-8' : ''}`}>
-        <h1 className="text-4xl md:text-5xl font-extrabold text-slate-900 mb-6">
+      <header className={`mb-16 ${!isContact ? 'border-b-4 border-blue-600 pb-10' : ''}`}>
+        <h1 className="text-4xl md:text-5xl font-extrabold text-slate-900 mb-6 tracking-tight">
           {getTitle(slug)}
         </h1>
-        <p className="text-xl text-slate-600 leading-relaxed italic">
+        <p className="text-xl md:text-2xl text-slate-600 leading-relaxed font-medium italic">
           {isContact 
-            ? "Rellena el siguiente formulario para enviarnos tu consulta directamente a nuestro correo de soporte."
-            : `Sección dedicada a profundizar en "${getTitle(slug)}" dentro de nuestro ecosistema tecnológico.`}
+            ? "Centro de atención técnica y soporte especializado."
+            : `Información técnica detallada sobre ${getTitle(slug)}.`}
         </p>
       </header>
 
@@ -82,34 +56,72 @@ const DetailPage: React.FC = () => {
           <ContactForm />
         </section>
       ) : (
-        <section className="prose prose-blue lg:prose-xl text-slate-700 leading-relaxed space-y-6">
-          <p>
-            Usted se encuentra en la sección informativa de <strong>{getTitle(slug)}</strong>. Este contenido ha sido generado para demostrar el correcto funcionamiento de la navegación y el sistema de rutas accesible.
-          </p>
+        <section className="prose prose-slate prose-lg lg:prose-xl max-w-none text-slate-700 leading-relaxed space-y-8">
+          <div className="bg-blue-50 border-l-8 border-blue-600 p-8 rounded-r-2xl mb-12">
+            <p className="text-blue-900 font-bold text-xl mb-2">Información de la sección</p>
+            <p className="text-blue-800 text-lg">
+              Estás consultando la ficha técnica de <strong>{getTitle(slug)}</strong>. Este espacio ofrece una visión profunda sobre los beneficios y la implementación de esta solución dentro de un entorno accesible.
+            </p>
+          </div>
+
+          {slug === 'lineas-braille' && (
+            <figure className="my-12 not-prose">
+              <div className="overflow-hidden rounded-3xl border-2 border-slate-100 shadow-2xl bg-white">
+                <img 
+                  src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Braille_Display_Focus_40_Blue.jpg/1024px-Braille_Display_Focus_40_Blue.jpg" 
+                  alt="Fotografía de una línea braille modelo Focus 40 Blue. Se muestra un dispositivo rectangular negro con 40 celdas de puntos braille en relieve y botones de navegación azules. Un dedo índice toca suavemente los puntos para leer el contenido táctil." 
+                  className="w-full h-auto object-cover"
+                />
+                <figcaption className="p-6 bg-slate-50 text-slate-700 text-base font-medium border-t border-slate-100 flex items-center gap-3">
+                  <svg className="w-5 h-5 text-blue-600 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path d="M10 12a2 2 0 100-4 2 2 0 000 4z"/><path fillRule="evenodd" d="M.458 10C1.732 5.943 5.522 3 10 3s8.268 2.943 9.542 7c-1.274 4.057-5.064 7-9.542 7S1.732 14.057.458 10zM14 10a4 4 0 11-8 0 4 4 0 018 0z" clipRule="evenodd"/></svg>
+                  Dispositivo Focus 40: Ejemplo de terminal braille para la lectura táctil en tiempo real.
+                </figcaption>
+              </div>
+            </figure>
+          )}
           
-          <h2 className="text-2xl font-bold text-slate-900 mt-12">Información Relevante</h2>
+          <h2 className="text-3xl font-bold text-slate-900 pt-8">Contexto y Relevancia</h2>
           <p>
-            En el marco de nuestros proyectos de accesibilidad, esta área se centra en proporcionar documentación técnica, guías de usuario y soporte especializado. Todos los elementos mantienen un ratio de contraste adecuado para garantizar la legibilidad.
+            En el desarrollo de ecosistemas digitales inclusivos, {getTitle(slug).toLowerCase()} juega un papel fundamental. Garantizar que cada usuario, independientemente de sus capacidades sensoriales, pueda interactuar con la información es nuestra prioridad máxima.
           </p>
 
-          {renderImage()}
-
-          <h3 className="text-xl font-bold text-slate-900">Pasos a seguir</h3>
-          <ul className="list-disc pl-6 space-y-3">
-            <li>Consulte nuestra sección de preguntas frecuentes para dudas rápidas.</li>
-            <li>Descargue la guía de usuario en formato accesible.</li>
-            <li>Contacte con un técnico especialista si requiere asistencia personalizada.</li>
+          <h2 className="text-3xl font-bold text-slate-900 pt-8">Especificaciones Técnicas</h2>
+          <p>
+            Todos los servicios y herramientas aquí descritos cumplen estrictamente con las pautas de accesibilidad para el contenido web (WCAG) 2.1 en su nivel AA. Esto incluye:
+          </p>
+          <ul className="list-disc pl-8 space-y-4 marker:text-blue-600">
+            <li><strong>Perceptibilidad:</strong> Contenidos claros y diferenciables.</li>
+            <li><strong>Operatividad:</strong> Navegación completa mediante teclado y ayudas técnicas.</li>
+            <li><strong>Comprensibilidad:</strong> Estructura lógica y lenguaje claro.</li>
+            <li><strong>Robustez:</strong> Compatibilidad con una amplia gama de agentes de usuario y productos de apoyo.</li>
           </ul>
+
+          <div className="mt-12 p-8 bg-slate-900 text-white rounded-2xl shadow-xl">
+            <h3 className="text-2xl font-bold mb-4 flex items-center gap-3">
+              <svg className="w-6 h-6 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+              Próximos pasos recomendados
+            </h3>
+            <div className="grid sm:grid-cols-2 gap-6 mt-6">
+              <div className="bg-slate-800 p-4 rounded-xl border border-slate-700">
+                <p className="font-bold text-blue-400 mb-2">Documentación</p>
+                <p className="text-sm text-slate-300">Descarga la guía técnica completa en formato PDF accesible o ePub.</p>
+              </div>
+              <div className="bg-slate-800 p-4 rounded-xl border border-slate-700">
+                <p className="font-bold text-blue-400 mb-2">Asistencia</p>
+                <p className="text-sm text-slate-300">Solicita una demostración remota con uno de nuestros técnicos titulados.</p>
+              </div>
+            </div>
+          </div>
         </section>
       )}
 
-      <div className="mt-16 flex justify-center">
+      <div className="mt-20 flex justify-center border-t border-slate-200 pt-10">
         <Link 
           to="/" 
-          className="inline-flex items-center bg-slate-100 hover:bg-slate-200 text-slate-900 px-6 py-3 rounded-lg font-bold transition-all border-2 border-slate-300 focus:ring-4 focus:ring-slate-200"
+          className="inline-flex items-center bg-slate-900 text-white hover:bg-slate-800 px-8 py-4 rounded-xl font-bold transition-all border-2 border-slate-900 focus:ring-4 focus:ring-blue-300 shadow-lg text-lg"
         >
-          <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
-          Volver al Inicio
+          <svg className="w-6 h-6 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+          Volver a la página principal
         </Link>
       </div>
     </article>
